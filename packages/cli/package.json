@@ -1,0 +1,26 @@
+{
+  "name": "@xy-code/cli",
+  "version": "0.0.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "xy-code": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production tsdown",
+    "build:dev": "NODE_ENV=development tsdown",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@ai-sdk/deepseek": "^3.0.99",
+    "@xy-code/core": "workspace:^"
+  }
+}

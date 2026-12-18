@@ -1,0 +1,29 @@
+{
+  "name": "@xy-code/core",
+  "version": "0.0.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "NODE_ENV=production tsdown",
+    "build:dev": "NODE_ENV=development tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "ai": "^7.1.7",
+    "zod": "^4.6.7"
+  }
+}
